@@ -9,6 +9,8 @@ const layerTabNames = {
   "repeat-x":"Change X","repeat-y":"Change Y","repeat-transmission":"Δ Transmission",
   "repeat-transmission-class":"Transmission evidence","profile-track":"Sampling track",
   along:"Along path", across:"Across path", "empty-span":"Empty-cell span",
+  "screen-illuminance":"Screen illuminance E/I0", "screen-marker-a":"Marker A flash",
+  "screen-marker-b":"Marker B flash",
   "cover-count":"Joint support","radiometry-coverage":"Reference coverage","dark-count":"Dark count","open-count":"Empty count"
 };
 
@@ -171,6 +173,14 @@ export function metricCards(operation, result, selected) {
   } else if (operation === "acceptance") {
     details = [["Centerline inside",data.class_areas_mm2["1"],"mm²"],["Centerline outside",data.class_areas_mm2["3"],"mm²"],
       ["Insufficient direction",data.class_areas_mm2["0"],"mm²"]];
+  } else if (operation === "screen-placement") {
+    const adopted = data.sheet?.adopted || {};
+    details = [["Locked rail stop",adopted.distance_mm,"mm"],
+      ["Received source light",Number((100*adopted.received_fraction_of_source_transmitted).toFixed(2)),"%"],
+      ["Lost outside screen",Number((100*adopted.lost_fraction_outside_screen).toFixed(2)),"%"],
+      ["A/B centroid distance",adopted.centroid_distance_mm,"mm"],
+      ["Demo ≥90%",adopted.brightness_meets_0p90 ? "pass" : "fail",""],
+      ["Position ≥0.24 mm",adopted.centroid_distance_meets_0p24 ? "pass" : "fail",""]];
   } else if (operation === "profile") {
     details = [["Native samples",data.sample_count,"px"],["Profile length",data.length_mm,"mm"],
       ["Tangent sign crossings",data.tangent_signed_crossings.length,""]];
@@ -192,6 +202,11 @@ export function metricCards(operation, result, selected) {
 function capital(key) {
   const label = key.replaceAll("_"," ");
   return label[0].toUpperCase()+label.slice(1);
+}
+
+function rangeText(range) {
+  if (!range) return "none";
+  return range[0] === range[1] ? range[0]+" mm" : range[0]+"–"+range[1]+" mm";
 }
 
 function pairDetails(rows) {
@@ -249,6 +264,41 @@ export function details(operation, result) {
     root.append(pairDetails([["Independent exposure",data.independent_capture_id],["Native direction",data.independent_angle_deg,"°"],
       ["Independent cutoff offset",data.independent_cutoff_mrad," mrad"],["Raw code tolerance",data.tolerance_adu," ADU"],
       ["Residual RMS",data.residual_adu.rms," ADU"],["Overall outcome",data.status]]));
+  } else if (operation === "screen-placement") {
+    const sheet = data.sheet;
+    const a = sheet.adopted;
+    root.append(pairDetails([
+      ["Adopted stop",a.distance_mm," mm"],
+      ["Received fraction",(100*a.received_fraction_of_source_transmitted).toFixed(2)," % of source transmitted"],
+      ["Outside-screen loss",(100*a.lost_fraction_outside_screen).toFixed(2)," %"],
+      ["A centroid",a.centroid_a_mm.map(v=>v?.toFixed(4)).join(", ")," mm"],
+      ["B centroid",a.centroid_b_mm.map(v=>v?.toFixed(4)).join(", ")," mm"],
+      ["A/B centroid distance",a.centroid_distance_mm," mm"],
+      ["Calibrated σx / σy",sheet.source_parameters.sigma_x_mrad+" / "+sheet.source_parameters.sigma_y_mrad," mrad"],
+      ["Source T sum",sheet.source_parameters.transmission_sum," I0·cells"]]));
+    const search = sheet.rail_search;
+    root.append(elem("p","Full rail search (every integer stop 5–500 mm): demonstration feasible "
+      + rangeText(search.demo_feasible_range_mm)+" ("+search.demo_feasible_stops_mm.length+" stops); "
+      + "positioning feasible "+rangeText(search.positioning_feasible_range_mm)+" ("
+      + search.positioning_feasible_stops_mm.length+" stops); both uses: "
+      + (search.both_feasible_range_mm ? rangeText(search.both_feasible_range_mm) : "NO common stop")+".",
+      "data-note"));
+    const focus = new Set([5,25,33,34,51,52,100,125,126,200,500]);
+    const rows = sheet.rail_ledger.filter(row=>focus.has(row.distance_mm))
+      .map(row=>[row.distance_mm,row.received_fraction,row.lost_fraction_outside_screen,
+        row.centroid_distance_mm,row.demo_brightness_ok?"pass":"—",
+        row.positioning_centroid_ok?"pass":"—",row.both_uses_ok?"yes":"no"]);
+    root.append(table(["D mm","Received","Lost out","dAB mm","Demo≥0.9","Pos≥0.24","Both"],rows));
+    const all = elem("details");
+    all.append(elem("summary","All 496 rail stops"));
+    all.append(table(["D mm","Received","Lost out","A x","A y","B x","B y","dAB mm","Demo","Pos","Both"],
+      sheet.rail_ledger.map(row=>[row.distance_mm,row.received_fraction,row.lost_fraction_outside_screen,
+        row.centroid_a_x_mm,row.centroid_a_y_mm,row.centroid_b_x_mm,row.centroid_b_y_mm,
+        row.centroid_distance_mm,row.demo_brightness_ok,row.positioning_centroid_ok,row.both_uses_ok])));
+    root.append(all);
+    root.append(elem("p","Use the masthead “Finite screen · 摆位单” panel to save this sheet and run the "
+      + "cell-by-cell receipt against an uploaded independent real-screen original.",
+      "data-note"));
   } else {
     let readings = Object.entries(data).filter(([key,value]) => key !== "method" && ["number","string"].includes(typeof value));
     if (data.radiometry) {

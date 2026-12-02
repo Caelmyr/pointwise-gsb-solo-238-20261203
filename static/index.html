@@ -17,6 +17,7 @@
     <div class="mast-title">Optical deflection workbench</div>
     <div class="mast-end">
       <span class="context-tag"><i></i> Synthetic data</span>
+      <button class="button subtle" id="open-screen-panel" type="button">Finite screen · 摆位单</button>
       <button class="button subtle" id="open-exchange" type="button">Evidence library</button>
     </div>
   </header>
@@ -143,5 +144,12 @@
       <button class="button primary" type="button" id="restore-archive" disabled>Add verified analysis</button>
     </div>
   </dialog>
+  <dialog id="screen-dialog" class="screen-dialog">
+    <div class="dialog-head"><div><h2>Finite-screen placement sheet &amp; real-screen receipt</h2>
+      <p>Search every rail stop 5–500 mm, form the registered 21×21 illuminance map from the Angular-acceptance originals, save the sheet with the existing Save, then check it cell-by-cell against an independent real-screen native original.</p></div>
+      <button class="button plain close-dialog" type="button" data-close="screen-dialog" aria-label="Close dialog">×</button></div>
+    <div id="screen-panel-body" class="screen-panel-body"></div>
+  </dialog>
+  <script type="module" src="/assets/screen-panel.js"></script>
 </body>
 </html>

@@ -1,0 +1,50 @@
+upload source.zip               -> HTTP 201 id=cap-36aefacb8bfeac5cd0cdc8425e26 new=True
+upload return-025.zip           -> HTTP 201 id=cap-1d38dd9d4b0129fa105537321e32 new=True
+upload return-100.zip           -> HTTP 201 id=cap-90fa15fc3de8543a1756a81cb95d new=True
+upload return-025-shift.zip     -> HTTP 201 id=cap-0ddc91e642f1cc1b3c71a40fbd3e new=True
+upload return-025-masked.zip    -> HTTP 201 id=cap-90762bbf1150758355a91f27a480 new=True
+
+D25 sheet preview: 200 run-b405b8aa60c282e27c35434bd858 status= preview
+ adopted: {"adopted_use": "demonstration", "brightness_meets_0p90": true, "centroid_a_mm": [-0.10999961603709488, -0.0024999392778673308], "centroid_b_mm": [0.10999961603709457, 0.0024999392778676213], "centroid_distance_meets_0p24": false, "centroid_distance_mm": 0.22006, "distance_mm": 25, "lost_fraction_outside_screen": 0.077114, "marker_a_received_fraction_of_window": 1.0, "marker_b_received_fraction_of_window": 1.0, "outside_weight_sum_t": 5.110417, "received_fraction_of_source_transmitted": 0.922886, "received_weight_sum_t": 61.160923, "source_transmitted_power_per_i0_mm2": 0.02650854, "source_tra
+save D25: 200 saved 有限屏摆位单 D=25mm · 展演用途（return-025 回执逐格通过）
+
+receipt_r025: HTTP 200 status=confirmed pass=True
+   full      checked=441 pending=0 max=2e-05 over=0 pass=True
+   marker_a  checked=441 pending=0 max=1.9e-05 over=0 pass=True
+   marker_b  checked=441 pending=0 max=1.9e-05 over=0 pass=True
+   centroids: 0.22006 obs ok: False
+
+receipt_shift: HTTP 200 status=not_confirmed pass=False
+   full      checked=441 pending=0 max=0.396189 over=264 pass=False
+   marker_a  checked=441 pending=0 max=0.510897 over=60 pass=False
+   marker_b  checked=441 pending=0 max=0.510902 over=60 pass=False
+   centroids: 0.20219 obs ok: False
+
+receipt_masked: HTTP 200 status=confirmed_with_pending_cells pass=True
+   full      checked=432 pending=9 max=2e-05 over=0 pass=True
+   marker_a  checked=441 pending=0 max=1.9e-05 over=0 pass=True
+   marker_b  checked=441 pending=0 max=1.9e-05 over=0 pass=True
+   centroids: 0.22006 obs ok: False
+
+D100 sheet: run-b87f0b78fbb3171cd3aadde48ae0 {"adopted_use": "positioning", "brightness_meets_0p90": false, "centroid_a_mm": [-0.12348701215535635, -0.009846870249626879], "centroid_b_mm": [0.1234870121553559, 0.009846870249627106], "centroid_distance_meets_0p24": true, "centroid_distance_mm": 0.24776, "distance_mm": 100, "lost_fraction_outside_screen": 0.277293, "marker_a_received_fraction_of_window": 0.861568, "marker_b_received_fraction_o
+save D100: 200 saved
+receipt r100: HTTP 200 confirmed pass=True full max=1.2e-05 obs d=0.24776
+
+reopen D25 GET: 200 operation= screen-placement has sheet= True
+library saved screen sheets: [
+ [
+  "run-b87f0b78fbb3171cd3aadde48ae0",
+  "screen-placement",
+  "有限屏摆位单 D=100mm · 定位测试备选（return-100 回执逐格通过）",
+  "saved"
+ ],
+ [
+  "run-b405b8aa60c282e27c35434bd858",
+  "screen-placement",
+  "有限屏摆位单 D=25mm · 展演用途（return-025 回执逐格通过）",
+  "saved"
+ ]
+]
+captures in library: 5
+
+DONE

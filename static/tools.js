@@ -16,13 +16,14 @@ const summaries = {
   "profile": "Read the original counts and signed optical angles along a native line.",
   "verification": "Compare a prediction with a cutoff exposure that did not fit the field.",
   "acceptance": "Check where measured centerlines lie inside a receiving angular cone.",
+  "screen-placement": "Search every integer rail stop 5–500 mm and form the real 2D screen illuminance by area-integrated incoherent Gaussian beams; write the placement sheet and check it against the independent real screen.",
   "repeat": "Compare two independent captures on the same image grid and angular frame."
 };
 
 const icons = {
   "raw-review":"▣", "coverage":"◫", "source-check":"◩", "reference-stability":"⌘", "reference-witness":"⊙", "stations":"⦿", "radiometry":"◩", "radiometry-coverage":"◧",
   "axis-calibration":"⌁", "single-axis":"↔", "transmission":"◒", "vector-field":"✥",
-  "profile":"╱", "verification":"◎", "acceptance":"◉", "repeat":"⇄"
+  "profile":"╱", "verification":"◎", "acceptance":"◉", "screen-placement":"▦", "repeat":"⇄"
 };
 
 const selectedFrames = (capture, role) => capture.frames.filter(frame => !role || frame.role === role);
@@ -192,6 +193,15 @@ function settings(name, capture, captures, options, repeatId, chooseAxis, choice
       split(numericField("half_angle_mrad","Half-angle · mrad",options.half_angle_mrad ?? .46,.005,.04,3),
         numericField("guard_mrad","Guard · mrad",options.guard_mrad ?? .045,.005,0,1)),
       region(options)];
+    case "screen-placement": return [
+      split(
+        numericField("adopted_distance_mm","Adopted rail stop · mm",options.adopted_distance_mm ?? 25,1,5,500),
+        selectField("adopted_use","Signed use",[
+          {id:"demonstration",title:"Demonstration · ≥90% light"},
+          {id:"positioning",title:"Positioning · A/B ≥0.24 mm"},
+          {id:"both",title:"Both uses (if a stop exists)"}
+        ],options.adopted_use || "demonstration")),
+      numericField("cell_tolerance_i0","Receipt tolerance · I0/cell",options.cell_tolerance_i0 ?? .002,.0001,.00001,.1)];
     case "repeat": return [
       selectField("repeat_capture_id","Independent repeat capture",captures.filter(item => item.specimen_id === capture.specimen_id
         && item.id !== capture.id).map(item => ({id:item.id,title:item.title})),repeatId),
@@ -216,7 +226,8 @@ export function settingsValues() {
   const numbers = new Set(["minimum_span_adu","guard_adu","minimum_references","direction_deg",
     "tail_minimum","tolerance_adu","aim_x_mrad","aim_y_mrad","half_angle_mrad","guard_mrad",
     "angle_tolerance_mrad","transmission_tolerance","dark_stability_adu","open_stability_adu","independent_reads",
-    "fraction_tolerance","station_minimum_support","known_area_mm2","shift_x","shift_y","ruler_length"]);
+    "fraction_tolerance","station_minimum_support","known_area_mm2","shift_x","shift_y","ruler_length",
+    "adopted_distance_mm","cell_tolerance_i0"]);
   for (const [key, value] of fields) {
     if (key === "mask-ids" || key === "repeat_capture_id" || !value.trim()) continue;
     if (key === "station_list") {

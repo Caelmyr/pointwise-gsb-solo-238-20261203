@@ -1,0 +1,57 @@
+{
+  "upload_source": {
+    "status": 201,
+    "id": "cap-36aefacb8bfeac5cd0cdc8425e26",
+    "title": "Synthetic noncoherent refracted-light screen source"
+  },
+  "upload_r025": {
+    "status": 201,
+    "id": "cap-1d38dd9d4b0129fa105537321e32",
+    "title": "Synthetic receiver at 25mm"
+  },
+  "upload_r100": {
+    "status": 201,
+    "id": "cap-90fa15fc3de8543a1756a81cb95d",
+    "title": "Synthetic receiver at 100mm"
+  },
+  "upload_shift": {
+    "status": 201,
+    "id": "cap-0ddc91e642f1cc1b3c71a40fbd3e",
+    "title": "Synthetic receiver at 25mm"
+  },
+  "upload_masked": {
+    "status": 201,
+    "id": "cap-90762bbf1150758355a91f27a480",
+    "title": "Synthetic registered receiver with independent screen support gap"
+  },
+  "saved_d25": {
+    "id": "run-b405b8aa60c282e27c35434bd858",
+    "status": 200,
+    "label": "有限屏摆位单 D=25mm · 展演用途（return-025 回执逐格通过）"
+  },
+  "receipt_r025": {
+    "status": 200,
+    "confirmation": "confirmed",
+    "overall_pass": true
+  },
+  "receipt_shift": {
+    "status": 200,
+    "confirmation": "not_confirmed",
+    "overall_pass": false
+  },
+  "receipt_masked": {
+    "status": 200,
+    "confirmation": "confirmed_with_pending_cells",
+    "overall_pass": true
+  },
+  "saved_d100": {
+    "id": "run-b87f0b78fbb3171cd3aadde48ae0",
+    "status": 200,
+    "label": "有限屏摆位单 D=100mm · 定位测试备选（return-100 回执逐格通过）"
+  },
+  "receipt_r100": {
+    "status": 200,
+    "confirmation": "confirmed",
+    "overall_pass": true
+  }
+}

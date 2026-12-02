@@ -9,7 +9,7 @@ import re
 from flask import Flask, Response, jsonify, request, send_file
 from werkzeug.exceptions import RequestEntityTooLarge
 
-from . import capture_sheet, display, exchange, instrument, intake, observations, operations, original_pair, reporting, simulator, source_checks
+from . import capture_sheet, display, exchange, instrument, intake, observations, operations, original_pair, reporting, screen_placement, simulator, source_checks
 from .native import InputError, MAX_ZIP, int_value, object_value, string_value
 from .storage import Library, LibraryError, MissingRecord
 
@@ -323,6 +323,16 @@ def create_app(data_path=None):
         second = library.capture(related)[1] if related else None
         res = operations.measure(analysis.operation,first,analysis.options,second)
         return jsonify(reporting.replay_check(analysis,res))
+
+    @app.post("/api/results/<identity>/screen-receipt")
+    def screen_receipt(identity):
+        doc = _body()
+        _, analysis, _ = library.result(_result_id(identity))
+        if analysis.operation != "screen-placement":
+            raise InputError("Choose a finite-screen placement sheet result.")
+        target_id = _capture_id(doc.get("target_capture_id"))
+        _, target, _ = library.capture(target_id)
+        return jsonify(screen_placement.verify_receipt(analysis, target, doc))
 
     @app.get("/api/results/<identity>/evidence.zip")
     def export_evidence(identity):

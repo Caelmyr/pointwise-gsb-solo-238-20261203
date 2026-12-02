@@ -1,0 +1,147 @@
+source loaded: Synthetic noncoherent refracted-light screen source source (21, 21) 0.02 (-0.2, -0.2)
+
+=== SEARCH SUMMARY ===
+stops evaluated: 496
+demo feasible range: [5, 33] count 29
+positioning feasible range: [52, 125] count 74
+both feasible: None count 0
+
+ledger near brightness boundary (received fraction):
+  D= 20 recv=0.9373 lost=0.0627 dAB=0.2160 demo=True pos=False both=False
+  D= 21 recv=0.9344 lost=0.0656 dAB=0.2168 demo=True pos=False both=False
+  D= 22 recv=0.9315 lost=0.0685 dAB=0.2176 demo=True pos=False both=False
+  D= 23 recv=0.9286 lost=0.0714 dAB=0.2185 demo=True pos=False both=False
+  D= 24 recv=0.9257 lost=0.0743 dAB=0.2193 demo=True pos=False both=False
+  D= 25 recv=0.9229 lost=0.0771 dAB=0.2201 demo=True pos=False both=False
+  D= 26 recv=0.9201 lost=0.0799 dAB=0.2209 demo=True pos=False both=False
+  D= 27 recv=0.9172 lost=0.0828 dAB=0.2217 demo=True pos=False both=False
+  D= 28 recv=0.9144 lost=0.0856 dAB=0.2225 demo=True pos=False both=False
+  D= 29 recv=0.9117 lost=0.0883 dAB=0.2233 demo=True pos=False both=False
+  D= 30 recv=0.9089 lost=0.0911 dAB=0.2241 demo=True pos=False both=False
+  D= 31 recv=0.9061 lost=0.0939 dAB=0.2249 demo=True pos=False both=False
+  D= 32 recv=0.9034 lost=0.0966 dAB=0.2257 demo=True pos=False both=False
+  D= 33 recv=0.9006 lost=0.0994 dAB=0.2265 demo=True pos=False both=False
+  D= 34 recv=0.8979 lost=0.1021 dAB=0.2273 demo=False pos=False both=False
+  D= 35 recv=0.8952 lost=0.1048 dAB=0.2281 demo=False pos=False both=False
+  D= 36 recv=0.8924 lost=0.1076 dAB=0.2289 demo=False pos=False both=False
+  D= 37 recv=0.8897 lost=0.1103 dAB=0.2297 demo=False pos=False both=False
+  D= 38 recv=0.8870 lost=0.1130 dAB=0.2304 demo=False pos=False both=False
+  D= 39 recv=0.8843 lost=0.1157 dAB=0.2312 demo=False pos=False both=False
+  D= 40 recv=0.8816 lost=0.1184 dAB=0.2320 demo=False pos=False both=False
+ledger near centroid boundary:
+  D= 40 recv=0.8816 dAB=0.2320 demo=False pos=False
+  D= 41 recv=0.8790 dAB=0.2328 demo=False pos=False
+  D= 42 recv=0.8763 dAB=0.2335 demo=False pos=False
+  D= 43 recv=0.8736 dAB=0.2343 demo=False pos=False
+  D= 44 recv=0.8709 dAB=0.2350 demo=False pos=False
+  D= 45 recv=0.8682 dAB=0.2357 demo=False pos=False
+  D= 46 recv=0.8655 dAB=0.2364 demo=False pos=False
+  D= 47 recv=0.8629 dAB=0.2371 demo=False pos=False
+  D= 48 recv=0.8602 dAB=0.2378 demo=False pos=False
+  D= 49 recv=0.8575 dAB=0.2384 demo=False pos=False
+  D= 50 recv=0.8548 dAB=0.2391 demo=False pos=False
+  D= 51 recv=0.8521 dAB=0.2397 demo=False pos=False
+  D= 52 recv=0.8495 dAB=0.2403 demo=False pos=True
+  D= 53 recv=0.8468 dAB=0.2409 demo=False pos=True
+  D= 54 recv=0.8441 dAB=0.2415 demo=False pos=True
+  D= 55 recv=0.8414 dAB=0.2420 demo=False pos=True
+  D= 56 recv=0.8387 dAB=0.2426 demo=False pos=True
+  D= 57 recv=0.8361 dAB=0.2431 demo=False pos=True
+  D= 58 recv=0.8334 dAB=0.2436 demo=False pos=True
+  D= 59 recv=0.8307 dAB=0.2441 demo=False pos=True
+  D= 60 recv=0.8280 dAB=0.2445 demo=False pos=True
+  D= 61 recv=0.8253 dAB=0.2449 demo=False pos=True
+  D= 62 recv=0.8226 dAB=0.2454 demo=False pos=True
+  D= 63 recv=0.8199 dAB=0.2457 demo=False pos=True
+  D= 64 recv=0.8172 dAB=0.2461 demo=False pos=True
+  D= 65 recv=0.8146 dAB=0.2465 demo=False pos=True
+  D= 66 recv=0.8119 dAB=0.2468 demo=False pos=True
+  D= 67 recv=0.8092 dAB=0.2471 demo=False pos=True
+  D= 68 recv=0.8065 dAB=0.2474 demo=False pos=True
+  D= 69 recv=0.8038 dAB=0.2476 demo=False pos=True
+  D= 70 recv=0.8011 dAB=0.2479 demo=False pos=True
+last demo-ok D: 33
+first pos-ok D: 52
+D=25 row: {'distance_mm': 25, 'received_fraction': 0.922886, 'lost_fraction_outside_screen': 0.077114, 'received_power_fraction_of_source_transmitted': 0.922886, 'centroid_a_x_mm': -0.11, 'centroid_a_y_mm': -0.0025, 'centroid_b_x_mm': 0.11, 'centroid_b_y_mm': 0.0025, 'centroid_distance_mm': 0.22006, 'demo_brightness_ok': True, 'positioning_centroid_ok': False, 'both_uses_ok': False}
+D=100 row: {'distance_mm': 100, 'received_fraction': 0.722707, 'lost_fraction_outside_screen': 0.277293, 'received_power_fraction_of_source_transmitted': 0.722707, 'centroid_a_x_mm': -0.12349, 'centroid_a_y_mm': -0.00985, 'centroid_b_x_mm': 0.12349, 'centroid_b_y_mm': 0.00985, 'centroid_distance_mm': 0.24776, 'demo_brightness_ok': False, 'positioning_centroid_ok': True, 'both_uses_ok': False}
+D=50 row: {'distance_mm': 50, 'received_fraction': 0.854829, 'lost_fraction_outside_screen': 0.145171, 'received_power_fraction_of_source_transmitted': 0.854829, 'centroid_a_x_mm': -0.11944, 'centroid_a_y_mm': -0.005, 'centroid_b_x_mm': 0.11944, 'centroid_b_y_mm': 0.005, 'centroid_distance_mm': 0.2391, 'demo_brightness_ok': False, 'positioning_centroid_ok': False, 'both_uses_ok': False}
+
+=== ADOPTED D=25 SHEET ===
+{
+  "distance_mm": 25,
+  "adopted_use": "demonstration",
+  "received_fraction_of_source_transmitted": 0.922886,
+  "lost_fraction_outside_screen": 0.077114,
+  "received_weight_sum_t": 61.160923,
+  "outside_weight_sum_t": 5.110417,
+  "source_transmitted_weight_sum_t": 66.27134,
+  "source_transmitted_power_per_i0_mm2": 0.02650854,
+  "centroid_a_mm": [
+    -0.10999961603709488,
+    -0.0024999392778673308
+  ],
+  "centroid_b_mm": [
+    0.10999961603709457,
+    0.0024999392778676213
+  ],
+  "centroid_distance_mm": 0.22006,
+  "centroid_distance_meets_0p24": false,
+  "brightness_meets_0p90": true,
+  "marker_a_received_fraction_of_window": 1.0,
+  "marker_b_received_fraction_of_window": 1.0
+}
+source params: {'sigma_x_mrad': 0.59999, 'sigma_y_mrad': 0.59999, 'calibration_center_x_mrad': -0.0, 'calibration_center_y_mrad': -0.0, 'dark_adu': 1000.0, 'open_adu': 51000.0, 'span_adu': 50000.0, 'transmission_sum': 66.27134}
+
+=== RECEIPT return-025.zip against D 25 sheet ===
+ grid compatible: True  distance match: True  hint: 25
+  full      checked=441 pending=0 max|d|=2e-05 rms=8e-06 over_tol=0 pass=True
+  marker_a  checked=441 pending=0 max|d|=1.9e-05 rms=3e-06 over_tol=0 pass=True
+  marker_b  checked=441 pending=0 max|d|=1.9e-05 rms=3e-06 over_tol=0 pass=True
+  centroids: {"predicted_a_mm": [-0.11, -0.0025], "predicted_b_mm": [0.11, 0.0025], "predicted_distance_mm": 0.22006, "observed_a_mm": {"x_mm": -0.11, "y_mm": -0.0025, "spot_sum_i0_cells": 5.16934}, "observed_b_mm": {"x_mm": 0.11, "y_mm": 0.0025, "spot_sum_i0_cells": 5.16934}, "observed_distance_mm": 0.22006, "minimum_required_distance_mm": 0.24, "observed_positioning_ok": false}
+  light: {"source_transmitted_weight_sum_t": 66.27134, "predicted_received_fraction": 0.922886, "observed_received_fraction_on_registered_cells": 0.922886, "predicted_lost_fraction_outside_screen": 0.077114}
+  overall_pass: True
+
+=== RECEIPT return-025-shift.zip against D 25 sheet ===
+ grid compatible: True  distance match: True  hint: 25
+  full      checked=441 pending=0 max|d|=0.396189 rms=0.089946 over_tol=264 pass=False
+    FAIL {'row': 0, 'column': 0, 'x_mm': -0.2, 'y_mm': -0.2, 'predicted_i0': 0.040048, 'observed_i0': 0.02262, 'difference_i0': 0.017428, 'abs_difference_i0': 0.017428}
+    FAIL {'row': 0, 'column': 1, 'x_mm': -0.18, 'y_mm': -0.2, 'predicted_i0': 0.040947, 'observed_i0': 0.02172, 'difference_i0': 0.019227, 'abs_difference_i0': 0.019227}
+    FAIL {'row': 0, 'column': 2, 'x_mm': -0.16, 'y_mm': -0.2, 'predicted_i0': 0.039801, 'observed_i0': 0.02064, 'difference_i0': 0.019161, 'abs_difference_i0': 0.019161}
+    FAIL {'row': 0, 'column': 4, 'x_mm': -0.12, 'y_mm': -0.2, 'predicted_i0': 0.037396, 'observed_i0': 0.04096, 'difference_i0': -0.003564, 'abs_difference_i0': 0.003564}
+    FAIL {'row': 0, 'column': 5, 'x_mm': -0.1, 'y_mm': -0.2, 'predicted_i0': 0.036214, 'observed_i0': 0.0398, 'difference_i0': -0.003586, 'abs_difference_i0': 0.003586}
+  marker_a  checked=441 pending=0 max|d|=0.510897 rms=0.072882 over_tol=60 pass=False
+    FAIL {'row': 7, 'column': 2, 'x_mm': -0.16, 'y_mm': -0.06, 'predicted_i0': 0.002175, 'observed_i0': 0.0, 'difference_i0': 0.002175, 'abs_difference_i0': 0.002175}
+    FAIL {'row': 7, 'column': 3, 'x_mm': -0.14, 'y_mm': -0.06, 'predicted_i0': 0.009283, 'observed_i0': 0.0, 'difference_i0': 0.009283, 'abs_difference_i0': 0.009283}
+    FAIL {'row': 7, 'column': 4, 'x_mm': -0.12, 'y_mm': -0.06, 'predicted_i0': 0.01578, 'observed_i0': 0.00014, 'difference_i0': 0.01564, 'abs_difference_i0': 0.01564}
+    FAIL {'row': 7, 'column': 5, 'x_mm': -0.1, 'y_mm': -0.06, 'predicted_i0': 0.015298, 'observed_i0': 0.00218, 'difference_i0': 0.013118, 'abs_difference_i0': 0.013118}
+    FAIL {'row': 7, 'column': 7, 'x_mm': -0.06, 'y_mm': -0.06, 'predicted_i0': 0.002095, 'observed_i0': 0.01578, 'difference_i0': -0.013685, 'abs_difference_i0': 0.013685}
+  marker_b  checked=441 pending=0 max|d|=0.510902 rms=0.072883 over_tol=60 pass=False
+    FAIL {'row': 7, 'column': 14, 'x_mm': 0.08, 'y_mm': -0.06, 'predicted_i0': 0.004415, 'observed_i0': 0.0, 'difference_i0': 0.004415, 'abs_difference_i0': 0.004415}
+    FAIL {'row': 7, 'column': 15, 'x_mm': 0.1, 'y_mm': -0.06, 'predicted_i0': 0.007479, 'observed_i0': 6e-05, 'difference_i0': 0.007419, 'abs_difference_i0': 0.007419}
+    FAIL {'row': 7, 'column': 16, 'x_mm': 0.12, 'y_mm': -0.06, 'predicted_i0': 0.007214, 'observed_i0': 0.00104, 'difference_i0': 0.006174, 'abs_difference_i0': 0.006174}
+    FAIL {'row': 7, 'column': 18, 'x_mm': 0.16, 'y_mm': -0.06, 'predicted_i0': 0.000983, 'observed_i0': 0.00748, 'difference_i0': -0.006497, 'abs_difference_i0': 0.006497}
+    FAIL {'row': 7, 'column': 19, 'x_mm': 0.18, 'y_mm': -0.06, 'predicted_i0': 6.9e-05, 'observed_i0': 0.00722, 'difference_i0': -0.007151, 'abs_difference_i0': 0.007151}
+  centroids: {"predicted_a_mm": [-0.11, -0.0025], "predicted_b_mm": [0.11, 0.0025], "predicted_distance_mm": 0.22006, "observed_a_mm": {"x_mm": -0.05, "y_mm": -0.0025, "spot_sum_i0_cells": 5.16934}, "observed_b_mm": {"x_mm": 0.15213, "y_mm": 0.0025, "spot_sum_i0_cells": 5.16934}, "observed_distance_mm": 0.20219, "minimum_required_distance_mm": 0.24, "observed_positioning_ok": false}
+  light: {"source_transmitted_weight_sum_t": 66.27134, "predicted_received_fraction": 0.922886, "observed_received_fraction_on_registered_cells": 0.922886, "predicted_lost_fraction_outside_screen": 0.077114}
+  overall_pass: False
+
+=== RECEIPT return-025-masked.zip against D 25 sheet ===
+ grid compatible: True  distance match: True  hint: 25
+  full      checked=432 pending=9 max|d|=2e-05 rms=8e-06 over_tol=0 pass=True
+  marker_a  checked=441 pending=0 max|d|=1.9e-05 rms=3e-06 over_tol=0 pass=True
+  marker_b  checked=441 pending=0 max|d|=1.9e-05 rms=3e-06 over_tol=0 pass=True
+  centroids: {"predicted_a_mm": [-0.11, -0.0025], "predicted_b_mm": [0.11, 0.0025], "predicted_distance_mm": 0.22006, "observed_a_mm": {"x_mm": -0.11, "y_mm": -0.0025, "spot_sum_i0_cells": 5.16934}, "observed_b_mm": {"x_mm": 0.11, "y_mm": 0.0025, "spot_sum_i0_cells": 5.16934}, "observed_distance_mm": 0.22006, "minimum_required_distance_mm": 0.24, "observed_positioning_ok": false}
+  light: {"source_transmitted_weight_sum_t": 66.27134, "predicted_received_fraction": 0.922886, "observed_received_fraction_on_registered_cells": 0.904216, "predicted_lost_fraction_outside_screen": 0.077114}
+  overall_pass: True
+
+=== RECEIPT return-100.zip against D 100 sheet ===
+ grid compatible: True  distance match: True  hint: 100
+  full      checked=441 pending=0 max|d|=1.2e-05 rms=6e-06 over_tol=0 pass=True
+  marker_a  checked=441 pending=0 max|d|=1e-05 rms=5e-06 over_tol=0 pass=True
+  marker_b  checked=441 pending=0 max|d|=1e-05 rms=5e-06 over_tol=0 pass=True
+  centroids: {"predicted_a_mm": [-0.12349, -0.00985], "predicted_b_mm": [0.12349, 0.00985], "predicted_distance_mm": 0.24776, "observed_a_mm": {"x_mm": -0.12349, "y_mm": -0.00984, "spot_sum_i0_cells": 4.4537}, "observed_b_mm": {"x_mm": 0.12349, "y_mm": 0.00984, "spot_sum_i0_cells": 4.4537}, "observed_distance_mm": 0.24776, "minimum_required_distance_mm": 0.24, "observed_positioning_ok": true}
+  light: {"source_transmitted_weight_sum_t": 66.27134, "predicted_received_fraction": 0.722707, "observed_received_fraction_on_registered_cells": 0.72271, "predicted_lost_fraction_outside_screen": 0.277293}
+  overall_pass: True
+
+analysis pack/unpack OK, pack bytes: 31116
+ARTIFACTS WRITTEN to /workspace/work/out

@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 
-from . import acceptance, angles, calibration, calibration_review, instrument, observations, profiles, radiometry, repeat
+from . import acceptance, angles, calibration, calibration_review, instrument, observations, profiles, radiometry, repeat, screen_placement
 from . import source_checks, stations, verification
 from .geometry import Box
 from .layers import Analysis
@@ -27,6 +27,7 @@ OPERATIONS = MappingProxyType({
     "profile": {"title":"Native cross-section", "group":"Measure","requirement":"one"},
     "verification": {"title":"Independent cutoff check", "group":"Verify","requirement":"one"},
     "acceptance": {"title":"Angular acceptance", "group":"Verify","requirement":"one"},
+    "screen-placement": {"title":"Finite-screen placement sheet & 2D illuminance", "group":"Map","requirement":"one"},
     "repeat": {"title":"Compare a repeat scan", "group":"Verify","requirement":"two"},
 })
 
@@ -171,6 +172,10 @@ def _acceptance(context):
     return masks,report | {"angular_sources":field.report()}
 
 
+def _screen_placement(context):
+    return screen_placement.build_placement(context.capture, context.options)
+
+
 def _repeat(initial, later):
     base_radio,repeat_radio = initial.radiometric(),later.radiometric()
     base_fit,repeat_fit = initial.calibration(base_radio),later.calibration(repeat_radio)
@@ -186,7 +191,8 @@ def _repeat(initial, later):
 DISPATCH = {"raw-review":_raw,"source-check":_source_check,"coverage":_coverage,"radiometry":_radio,"radiometry-coverage":_ref_coverage,
             "axis-calibration":_angular_cal,"reference-stability":_stability,
             "reference-witness":_calibration_check,"stations":_stations,"single-axis":_one_pair,"transmission":_neutral,"vector-field":_vector,
-            "profile":_profile,"verification":_verification,"acceptance":_acceptance}
+            "profile":_profile,"verification":_verification,"acceptance":_acceptance,
+            "screen-placement":_screen_placement}
 
 
 def measure(operation, capture, options, repeat_capture=None):

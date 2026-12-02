@@ -1,0 +1,32 @@
+Grid search: pure angular sigma (extra=0), A flash
+  sig=0.64  rms25=0.000197 max25=0.001884 | rms100=0.001643 max100=0.008482
+  sig=0.63  rms25=0.000766 max25=0.007631 | rms100=0.001219 max100=0.006335
+  sig=0.62  rms25=0.001339 max25=0.013379 | rms100=0.000783 max100=0.004096
+  sig=0.61  rms25=0.001914 max25=0.019122 | rms100=0.000333 max100=0.001760
+  sig=0.65  rms25=0.000374 max25=0.003860 | rms100=0.002055 max100=0.010543
+  sig=0.60  rms25=0.002491 max25=0.024854 | rms100=0.000130 max100=0.000679
+
+Grid search: fixed spatial extra_mm with sig_ang=0.6, A flash
+  extra=0.006mm  rms25=0.000160 max25=0.001690 | rms100=0.000011 max100=0.000062
+  extra=0.004mm  rms25=0.001284 max25=0.012823 | rms100=0.000068 max100=0.000348
+  extra=0.008mm  rms25=0.002062 max25=0.021012 | rms100=0.000118 max100=0.000629
+  extra=0.002mm  rms25=0.002184 max25=0.021812 | rms100=0.000114 max100=0.000596
+  extra=0.000mm  rms25=0.002491 max25=0.024854 | rms100=0.000130 max100=0.000679
+  extra=0.010mm  rms25=0.004332 max25=0.044182 | rms100=0.000254 max100=0.001347
+  extra=0.012mm  rms25=0.006868 max25=0.070095 | rms100=0.000419 max100=0.002207
+  extra=0.014mm  rms25=0.009574 max25=0.097630 | rms100=0.000610 max100=0.003201
+
+Joint 2D fit sig_ang x extra (A flashes both distances), coarse
+  best: (np.float64(0.00017165077022732801), np.float64(0.6000000000000001), np.float64(0.006), np.float64(0.0001604029098312089), np.float64(1.1247860396119102e-05))
+
+Evaluate candidate params on FULL maps:
+  sig0.60 ex0        FULL25 rms=0.002423 max=0.016124 sum=61.2399 | FULL100 rms=0.000290 max=0.000865 sum=47.9263
+                     A25    rms=0.002491 max=0.024854
+  sig0.60 ex0.006    FULL25 rms=0.000035 max=0.000178 sum=61.1597 | FULL100 rms=0.000006 max=0.000012 sum=47.8947
+                     A25    rms=0.000040 max=0.000243
+  sig0.60 ex0.010    FULL25 rms=0.004363 max=0.028684 sum=60.9842 | FULL100 rms=0.000576 max=0.001732 sum=47.8312
+                     A25    rms=0.004332 max=0.044182
+  sig0.68 ex0        FULL25 rms=0.002059 max=0.013593 sum=61.0808 | FULL100 rms=0.007799 max=0.022228 sum=46.9497
+                     A25    rms=0.002062 max=0.021012
+  sig0.64 ex0.004    FULL25 rms=0.000919 max=0.006078 sum=61.1250 | FULL100 rms=0.003958 max=0.011573 sum=47.4382
+                     A25    rms=0.000922 max=0.009419
