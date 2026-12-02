@@ -1,0 +1,17 @@
+name: knifefield-241
+services:
+  workbench:
+    build: .
+    image: knifefield:241
+    network_mode: bridge
+    init: true
+    ports:
+      - "127.0.0.1:${KNIFEFIELD_HOST_PORT:-20641}:8080"
+    environment:
+      KNIFEFIELD_DATA: /data
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+      - optical-library:/data
+volumes:
+  optical-library:
+    name: ${KNIFEFIELD_VOLUME:-knifefield-241-data}

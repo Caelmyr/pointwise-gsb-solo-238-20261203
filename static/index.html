@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+  <title>KnifeField · Optical deflection workbench</title>
+  <link rel="stylesheet" href="/assets/workbench.css">
+  <script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="KnifeField home">
+      <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Knife<span>Field</span></span>
+    </a>
+    <div class="mast-title">Optical deflection workbench</div>
+    <div class="mast-end">
+      <span class="context-tag"><i></i> Synthetic data</span>
+      <button class="button subtle" id="open-exchange" type="button">Evidence library</button>
+    </div>
+  </header>
+
+  <div id="workspace" class="workspace">
+    <nav class="tools" aria-label="Workbench tools">
+      <div class="tools-capture">
+        <label for="capture-select">Capture</label>
+        <select id="capture-select"><option value="">No capture loaded</option></select>
+        <div class="capture-actions">
+          <button id="load-teaching" class="button primary" type="button">Load teaching set</button>
+          <button id="upload-capture" class="button plain" type="button" aria-label="Import original capture ZIP">Import ZIP</button>
+          <input id="capture-file" type="file" accept=".zip,application/zip" hidden>
+        </div>
+      </div>
+      <button id="assemble-source" class="button plain assemble" type="button">Assemble original files</button>
+      <div id="tool-list"></div>
+      <section class="saved-list" aria-label="Saved analyses">
+        <div class="group-title">Saved analyses <span id="saved-count"></span></div>
+        <div id="saved-results"></div>
+      </section>
+    </nav>
+
+    <main class="content" id="main-content">
+      <div class="heading-row">
+        <div>
+          <div class="breadcrumbs"><span id="page-group">Map</span><i></i><span id="page-location">Teaching workbench</span></div>
+          <h1 id="page-title">Two-axis deflection</h1>
+          <p id="page-context">Resolve the scalar detector response into a signed angular field.</p>
+        </div>
+        <button class="button primary heading-action" id="save-result" type="button" disabled>Save analysis</button>
+      </div>
+
+      <div class="intake-banner" id="empty-state">
+        <i></i><span>Showing a synthetic sample.</span><button type="button" id="banner-load">Open the original exposures</button>
+      </div>
+      <div id="notices" role="status" aria-live="polite" class="notice" hidden></div>
+
+      <section class="viewer" aria-label="Image viewer">
+        <header class="panel-header">
+          <div class="panel-ident"><span class="image-symbol" aria-hidden="true">⌁</span><div><h2 id="viewer-title">Deflection map</h2><span id="viewer-subtitle">Vellum cell / preview</span></div></div>
+          <div class="viewer-buttons">
+            <button class="button plain display-button" id="arrow-switch" type="button" aria-pressed="true">Vectors</button>
+            <button class="button plain display-button" id="raw-view" type="button">Originals</button>
+          </div>
+        </header>
+        <div class="layer-tabs" id="layer-tabs" role="group" aria-label="Map layers">
+          <span class="active">Magnitude</span><span>Horizontal</span><span>Vertical</span><span>Direction</span>
+        </div>
+        <div id="image-space" class="image-space">
+          <div id="map-stage" class="map-stage">
+            <img id="main-image" src="/api/demo-preview.png" alt="Synthetic optical deflection magnitudes and directions" draggable="false">
+            <canvas id="point-overlay" aria-hidden="true"></canvas>
+          </div>
+          <div class="axis-cue"><span>+X</span><span>+Y</span></div>
+        </div>
+        <div id="plot-space" class="plot-space" hidden><canvas id="plot" width="820" height="350" aria-label="Measured calibration or cross-section plot"></canvas></div>
+        <footer class="viewer-footer">
+          <div id="legend" class="gradient-legend"><span>0 mrad</span><i class="legend-magnitude"></i><span>1 mrad</span></div>
+          <div id="key-tokens" class="keys"><span><i></i> Missing support</span><span id="pixel-grid">178 × 122 px</span></div>
+        </footer>
+      </section>
+      <div id="metrics" class="metric-grid"></div>
+      <section class="detail panel" id="detail-panel" hidden>
+        <header class="panel-header"><div class="panel-ident"><div><h2 id="detail-title">Measurement details</h2><span id="detail-subtitle"></span></div></div>
+          <button class="button plain" id="replay" type="button">Replay calculation</button>
+        </header>
+        <div id="details"></div>
+      </section>
+    </main>
+
+    <aside class="inspect" aria-label="Measurement setup and pixel inspection">
+      <div class="sidebar-heading"><span class="dot"></span> Measurement</div>
+      <section class="sidebar-panel" id="settings-panel">
+        <h2 id="settings-title">Two-axis deflection</h2>
+        <form id="settings-form">
+          <div id="option-fields"></div>
+          <button id="run-measurement" class="button primary wide" type="submit" disabled>Run measurement</button>
+          <button id="audit-repeat" class="button plain wide" type="button" hidden>Review the original pair</button>
+        </form>
+      </section>
+      <section class="sidebar-panel" id="point-inspector">
+        <div class="inspect-header"><h2>Native pixel</h2><span id="point-location">—</span></div>
+        <div id="point-readout" class="muted">Select any map pixel to read its original position and support.</div>
+      </section>
+      <section class="sidebar-panel exchange-links">
+        <h2>Download</h2>
+        <a id="report-download" class="download-link" aria-disabled="true">Measurement CSV <span>↓</span></a>
+        <a id="source-download" class="download-link" aria-disabled="true">Original capture ZIP <span>↓</span></a>
+        <a id="source-sheet" class="download-link" aria-disabled="true">Original contact sheet <span>↓</span></a>
+        <a id="source-packet" class="download-link" aria-disabled="true">Separate PNG source packet <span>↓</span></a>
+        <a id="evidence-download" class="download-link" aria-disabled="true">Saved evidence ZIP <span>↓</span></a>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="save-dialog">
+    <form id="save-form">
+      <div class="dialog-head"><div><h2>Save analysis</h2><p>Preserve the original images, masks and exact measurement settings.</p></div>
+        <button class="button plain close-dialog" type="button" data-close="save-dialog" aria-label="Close dialog">×</button></div>
+      <label>Analysis name<input id="save-label" required maxlength="95" autocomplete="off"></label>
+      <label>Review note <span class="muted">optional</span><textarea id="save-note" maxlength="400" rows="3"></textarea></label>
+      <div class="dialog-actions"><button class="button plain" type="button" data-close="save-dialog">Cancel</button>
+        <button class="button primary" type="submit">Save to library</button></div>
+    </form>
+  </dialog>
+  <dialog id="source-dialog">
+    <div class="dialog-head"><div><h2>Assemble original files</h2><p>Use a ZIP of original PNGs, masks and their setup.json. A capture's separate PNG source packet provides a template.</p></div>
+      <button class="button plain close-dialog" type="button" data-close="source-dialog" aria-label="Close dialog">×</button></div>
+    <label>Source packet<input id="source-file" type="file" accept=".zip,application/zip"></label>
+    <div class="exchange-status" id="source-status" role="status"></div>
+    <div class="dialog-actions">
+      <button class="button plain" type="button" id="inspect-source">Inspect originals</button>
+      <button class="button primary" type="button" id="commit-source" disabled>Add native capture</button>
+    </div>
+  </dialog>
+  <dialog id="evidence-dialog">
+    <div class="dialog-head"><div><h2>Evidence library</h2><p>Check a saved ZIP against its original images before adding it.</p></div>
+      <button class="button plain close-dialog" type="button" data-close="evidence-dialog" aria-label="Close dialog">×</button></div>
+    <label>Evidence ZIP<input id="archive-file" type="file" accept=".zip,application/zip"></label>
+    <div class="exchange-status" id="archive-status" role="status"></div>
+    <div class="dialog-actions">
+      <button class="button plain" type="button" id="inspect-archive">Verify archive</button>
+      <button class="button primary" type="button" id="restore-archive" disabled>Add verified analysis</button>
+    </div>
+  </dialog>
+</body>
+</html>
